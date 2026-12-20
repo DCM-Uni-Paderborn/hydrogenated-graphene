@@ -1,0 +1,236 @@
+@set N_cell 1
+@set omega 0.4
+@set hfcut 12.0
+
+&global
+  project      embedding
+  print_level  medium
+  run_type     energy
+&end global
+
+&force_eval
+  method         quickstep
+
+  &subsys
+    &cell
+      symmetry            hexagonal_gamma_60
+      periodic            xyz
+      abc [angstrom]      38.366307  38.366307  40.000000
+      alpha_beta_gamma    90.0       90.0       60.0
+      multiple_unit_cell  ${N_cell} ${N_cell} 1
+    &end cell
+
+    &topology
+      multiple_unit_cell  ${N_cell} ${N_cell} 1
+      coord_file_format   xyz
+      coord_file_name     10H.xyz
+    &end topology
+
+    &kind C
+      basis_set ccgrb-t-q4
+      potential gth-hyb-q4
+      basis_set aux_fit cFIT3
+    &end kind
+
+    &kind H1
+      basis_set ccgrb-t-q1
+      potential gth-hyb-q1
+      basis_set aux_fit cFIT3
+      &bs
+        &alpha
+          nel   1
+          l     0
+          n     1
+        &end
+        &beta
+          nel  -1
+          l     0
+          n     1
+        &end
+      &end
+    &end kind
+
+    &kind H2
+      basis_set ccgrb-t-q1
+      potential gth-hyb-q1
+      basis_set aux_fit cFIT3
+      &bs
+        &alpha
+          nel  -1
+          l     0
+          n     1
+        &end
+        &beta
+          nel   1
+          l     0
+          n     1
+        &end
+      &end
+    &end kind
+  &end subsys
+
+  &dft
+    wfn_restart_file_name  stefano.wfn
+    multiplicity  1
+    uks           false
+    charge        0
+
+    basis_set_file_name  BASIS_ccGRB_UZH
+    potential_file_name  POTENTIAL_UZH
+    basis_set_file_name  BASIS_ADMM
+
+    &qs
+      method         gpw
+      extrapolation  use_guess
+      eps_default    1.0e-10
+      min_pair_list_radius  -1
+    &end qs
+
+    &mgrid
+      cutoff     600
+      rel_cutoff 60
+      ngrids     4
+    &end mgrid
+
+    &xc
+      &xc_functional
+        &gga_x_pbe
+        &end
+        &gga_x_pbe_erf_gws
+          scale -0.25
+          _omega ${omega}
+        &end
+        &gga_c_pbe_erf_gws
+          _omega ${omega}
+        &end
+      &end
+      &hf
+        fraction  0.25
+        &interaction_potential
+          potential_type  shortrange
+          omega           ${omega}
+        &end
+
+        &screening
+          eps_schwarz           1.0e-8
+          screen_on_initial_p   false
+        &end
+
+        &memory
+          max_memory  1000
+        &end
+      &end
+    &end
+
+    &auxiliary_density_matrix_method
+      admm_type  admm1
+      admm_purification_method  none_dm
+      eps_filter  1e-10
+    &end
+
+    &poisson
+      poisson_solver  periodic
+      periodic        xyz
+    &end
+
+    &scf
+      scf_guess   restart
+      eps_scf     1.0e-7
+      max_scf     100
+      added_mos   300
+      &smear
+        method fermi_dirac
+        electronic_temperature 1000
+      &end smear
+
+      &mixing
+        method  broyden_mixing
+      &end
+
+      &print
+        &restart on
+        &end
+        &restart_history off
+        &end
+      &end
+    &end scf
+
+    &active_space
+      active_electrons   14
+      active_orbitals    14
+      scf_embedding      true
+      as_solver          qiskit
+      orbital_selection  canonical
+      alpha              0.8
+      eps_iter           1.0e-6
+      max_iter           50
+      &socket
+        host  embed_10H
+        inet  false
+      &end
+      &fcidump on
+        filename =active.fcidump
+      &end
+
+      &eri
+        operator       lr_trunc
+        omega          ${omega}
+        cutoff_radius  ${hfcut}
+      &end
+
+      &eri_gpw
+        cutoff     600
+        rel_cutoff 60
+      &end
+
+      &xc
+        density_cutoff  1e-8
+        gradient_cutoff 1e-8
+
+        &xc_functional
+          &gga_x_pbe_erf_gws
+            scale 0.75
+            _omega ${omega}
+          &end
+          &gga_c_pbe_erf_gws
+            _omega ${omega}
+          &end
+        &end
+
+        &hf
+          fraction  1.0
+          &interaction_potential
+            potential_type  mix_cl_trunc
+            omega           ${omega}
+            cutoff_radius   ${hfcut}
+            scale_longrange 0.75
+            scale_coulomb   0.25
+          &end
+
+          &screening
+            eps_schwarz           1.0e-8
+            screen_on_initial_p   false
+          &end
+
+          &memory
+            max_memory  1000
+          &end
+        &end
+      &end
+    &end
+
+    &print
+      &s_csr_write on
+        threshold         1.0e-12
+        upper_triangular  true
+        binary            true
+      &end
+      &mo on
+        filename          =orbitals.dat
+        mo_index_range    971 984
+        coefficients      true
+        ndigits           14
+      &end
+    &end print
+  &end dft
+&end force_eval

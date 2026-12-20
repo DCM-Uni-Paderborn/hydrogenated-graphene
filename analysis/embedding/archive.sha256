@@ -1,0 +1,10 @@
+6ffbd8322225a35fd64c250f99b6516ebc841690ceeb7e1a8e81a6de6deaa1f3  pbe/10H/opt_uks/tzp/gamma@exp/graphene-pos-1.xyz
+c698393af35ddab2ac508efebdb7edcb91d8f051f2c37a35d5a675f867178ebb  pbe/10H/opt_uks/tzp/gamma@exp/graphene.inp
+edd865283525d9c0170e1ae1ffe899e2344a869e0d8e3fec4552dce9c60089f2  pbe/10H/opt_uks/tzp/gamma@exp/graphene.out
+7722ded9302539b1a7170f1f766442273ad1d4b4d057caf2859ec5eb3fb2cb19  pbe/10H/opt_uks/tzp/gamma@exp/yazyev_9x9_10H_rks_pbe_dzp.xyz
+39a1f07d672eb31eeda5ceb4d2fd314c55839323a4af6d95158613ce2ef03ac3  pbe/4H/opt_uks/tzp/c_40/ls/graphene-pos-1.xyz
+c619ab05ede4ad3be9e76b49bd186ba1ba621e070c10194ba9758d66099d724e  pbe/4H/opt_uks/tzp/c_40/ls/graphene.inp
+8d6718bd232540e08557f2e947c900295574d5c29b65cd0a10e9d4d48cc8d8c3  pbe/4H/opt_uks/tzp/c_40/ls/graphene.out
+217bb9e014728dd4f53d06d8a7b6956ef808e93943899f93b1bfb1bdd423b939  pbe/4H/opt_uks/tzp/c_40/ls/yazyev_9x9_4H_exp_uks_pbe_tzp.xyz
+5d9509e8e5ed732683a70bdd4770b0dd10265fe61a6d7b63077fa206825c7882  srsh/10H/ene_rks/tzp/as_14_14/spin_analysis_H_C_3C/graphene-RESTART.wfn
+34d726bff247a64cccd153ee6b750c6b964edf0c233224967bdf1486ea47239d  srsh/4H/ene_rks/tzp/as_8_8/spin_analysis_H_C_3C/graphene-RESTART.wfn
